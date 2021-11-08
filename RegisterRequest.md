@@ -1,17 +1,34 @@
 # RegisterRequest
 
 ``` swift
-public protocol RegisterRequest:​ AuthenticationRequest, ValidatableRequest
+public protocol RegisterRequest: AuthenticationRequest, ValidatableRequest 
 ```
 
 ## Inheritance
 
 [`AuthenticationRequest`](./AuthenticationRequest), `ValidatableRequest`
 
-## Requirements
+## Default Implementations
 
-## register(on:​)
+### `register(on:currentDate:)`
 
 ``` swift
-func register(on request:​ Request) -> EventLoopFuture<AccessKeychainConfig.JWTPayload.User>
+static func register(
+        on request: Request,
+        currentDate: Date = Date()
+    ) -> EventLoopFuture<AuthenticationResponse<Model>> 
+```
+
+## Requirements
+
+### Model
+
+``` swift
+typealias Model = User
+```
+
+### register(on:​)
+
+``` swift
+func register(on request: Request) -> EventLoopFuture<AccessKeychainConfig.JWTPayload.User>
 ```

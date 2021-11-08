@@ -2,7 +2,6 @@
 
   - [AuthenticationResponse](./AuthenticationResponse)
   - [Application.Keychain](./Application_Keychain)
-  - [Application.Keychain.Key](./Application_Keychain_Key)
   - [Request.Keychain](./Request_Keychain)
 
 # Protocols
@@ -14,3 +13,8 @@
   - [LoginRequest](./LoginRequest)
   - [RegisterRequest](./RegisterRequest)
   - [ResetPasswordRequest](./ResetPasswordRequest)
+
+# Extensions
+
+  - [Application](./Application)
+  - [Request](./Request)

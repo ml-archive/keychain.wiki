@@ -1,19 +1,71 @@
 # KeychainConfig
 
 ``` swift
-public protocol KeychainConfig
+public protocol KeychainConfig 
+```
+
+## Default Implementations
+
+### `authenticator`
+
+``` swift
+public static var authenticator: some JWTAuthenticator 
+```
+
+### `makeToken(for:on:currentDate:)`
+
+``` swift
+public static func makeToken(
+        for user: JWTPayload.User,
+        on request: Request,
+        currentDate: Date = Date()
+    ) throws -> String 
+```
+
+### `makeToken(for:on:currentDate:)`
+
+``` swift
+public func makeToken(
+        for user: JWTPayload.User,
+        on request: Request,
+        currentDate: Date = Date()
+    ) throws -> String 
+```
+
+### `makeToken(on:currentDate:)`
+
+``` swift
+public static func makeToken(
+        on request: Request,
+        currentDate: Date = Date()
+    ) throws -> String 
+```
+
+### `makeToken(on:currentDate:)`
+
+``` swift
+public func makeToken(
+        on request: Request,
+        currentDate: Date = Date()
+    ) throws -> String 
 ```
 
 ## Requirements
 
-## jwkIdentifier
+### JWTPayload
 
 ``` swift
-var jwkIdentifier:​ JWKIdentifier
+associatedtype JWTPayload: KeychainPayload
 ```
 
-## expirationTimeInterval
+### jwkIdentifier
 
 ``` swift
-var expirationTimeInterval:​ TimeInterval
+static var jwkIdentifier: JWKIdentifier 
+```
+
+### expirationTimeInterval
+
+``` swift
+var expirationTimeInterval: TimeInterval 
 ```

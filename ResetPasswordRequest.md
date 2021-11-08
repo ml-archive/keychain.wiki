@@ -1,23 +1,43 @@
 # ResetPasswordRequest
 
 ``` swift
-public protocol ResetPasswordRequest:​ ValidatableRequest
+public protocol ResetPasswordRequest: ValidatableRequest 
 ```
 
 ## Inheritance
 
 `ValidatableRequest`
 
-## Requirements
+## Default Implementations
 
-## hashedPasswordKey
+### `updatePassword(for:on:)`
 
 ``` swift
-var hashedPasswordKey:​ ReferenceWritableKeyPath<Model, String>
+static func updatePassword(for user: Model, on request: Request) -> EventLoopFuture<Model> 
 ```
 
-## password
+### `updatePassword(on:)`
 
 ``` swift
-var password:​ String
+static func updatePassword(on request: Request) -> EventLoopFuture<Model> 
+```
+
+## Requirements
+
+### Model
+
+``` swift
+associatedtype Model
+```
+
+### hashedPasswordKey
+
+``` swift
+static var hashedPasswordKey: ReferenceWritableKeyPath<Model, String> 
+```
+
+### password
+
+``` swift
+var password: String 
 ```

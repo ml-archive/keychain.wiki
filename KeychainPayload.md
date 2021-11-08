@@ -1,7 +1,7 @@
 # KeychainPayload
 
 ``` swift
-public protocol KeychainPayload:​ JWTPayload
+public protocol KeychainPayload: JWTPayload 
 ```
 
 ## Inheritance
@@ -10,8 +10,20 @@ public protocol KeychainPayload:​ JWTPayload
 
 ## Requirements
 
-## findUser(request:​)
+### User
 
 ``` swift
-func findUser(request:​ Request) -> EventLoopFuture<User>
+associatedtype User
+```
+
+### init(expirationDate:​user:​)
+
+``` swift
+init(expirationDate: Date, user: User) throws
+```
+
+### findUser(request:​)
+
+``` swift
+func findUser(request: Request) -> EventLoopFuture<User>
 ```

@@ -1,29 +1,47 @@
 # LoginRequest
 
 ``` swift
-public protocol LoginRequest:​ AuthenticationRequest, ValidatableRequest
+public protocol LoginRequest: AuthenticationRequest, ValidatableRequest 
 ```
 
 ## Inheritance
 
 [`AuthenticationRequest`](./AuthenticationRequest), `ValidatableRequest`
 
+## Default Implementations
+
+### `logIn(on:errorOnWrongPassword:currentDate:)`
+
+``` swift
+static func logIn(
+        on request: Request,
+        errorOnWrongPassword: @escaping @autoclosure () -> Error,
+        currentDate: Date = Date()
+    ) -> EventLoopFuture<AuthenticationResponse<Model>> 
+```
+
 ## Requirements
 
-## hashedPasswordKey
+### Model
 
 ``` swift
-var hashedPasswordKey:​ KeyPath<Model, String>
+typealias Model = User
 ```
 
-## password
+### hashedPasswordKey
 
 ``` swift
-var password:​ String
+static var hashedPasswordKey: KeyPath<Model, String> 
 ```
 
-## logIn(on:​)
+### password
 
 ``` swift
-func logIn(on request:​ Request) -> EventLoopFuture<Model>
+var password: String 
+```
+
+### logIn(on:​)
+
+``` swift
+func logIn(on request: Request) -> EventLoopFuture<Model>
 ```

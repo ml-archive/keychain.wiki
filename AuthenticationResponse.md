@@ -1,15 +1,19 @@
 # AuthenticationResponse
 
 ``` swift
-public struct AuthenticationResponse<User>
+public struct AuthenticationResponse<User> 
 ```
 
 ## Initializers
 
-### `init(user:​accessToken:​refreshToken:​)`
+### `init(user:accessToken:refreshToken:)`
 
 ``` swift
-public init(user:​ User, accessToken:​ String, refreshToken:​ String)
+public init(
+        user: User,
+        accessToken: String,
+        refreshToken: String
+    ) 
 ```
 
 ## Properties
@@ -17,31 +21,33 @@ public init(user:​ User, accessToken:​ String, refreshToken:​ String)
 ### `user`
 
 ``` swift
-let user:​ User
+public let user: User
 ```
 
 ### `accessToken`
 
 ``` swift
-let accessToken:​ String
+public let accessToken: String
 ```
 
 ### `refreshToken`
 
 ``` swift
-let refreshToken:​ String
+public let refreshToken: String
 ```
 
 ## Methods
 
-### `map(_:​)`
+### `map(_:)`
 
 ``` swift
-public func map<T>(_ transformUser:​ (User) throws -> T) rethrows -> AuthenticationResponse<T>
+public func map<T>(_ transformUser: (User) throws -> T) rethrows -> AuthenticationResponse<T> 
 ```
 
-### `flatMap(_:​)`
+### `flatMap(_:)`
 
 ``` swift
-public func flatMap<T>(_ transformUser:​ (User) -> EventLoopFuture<T>) -> EventLoopFuture<AuthenticationResponse<T>>
+public func flatMap<T>(
+        _ transformUser: (User) -> EventLoopFuture<T>
+    ) -> EventLoopFuture<AuthenticationResponse<T>> 
 ```

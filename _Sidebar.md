@@ -2,7 +2,6 @@
 <summary>Types</summary>
 
   - [Application.Keychain](./Application.Keychain)
-  - [Application.Keychain.Key](./Application.Keychain.Key)
   - [AuthenticationResponse](./AuthenticationResponse)
   - [Request.Keychain](./Request.Keychain)
 
@@ -18,5 +17,13 @@
   - [LoginRequest](./LoginRequest)
   - [RegisterRequest](./RegisterRequest)
   - [ResetPasswordRequest](./ResetPasswordRequest)
+
+</details>
+
+<details>
+<summary>Extensions</summary>
+
+  - [Application](./Application)
+  - [Request](./Request)
 
 </details>
